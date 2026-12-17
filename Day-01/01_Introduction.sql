@@ -1,0 +1,468 @@
+```sql
+-- ============================================================
+--                    SQL MASTERY IN 10 DAYS
+-- ============================================================
+--
+-- DAY 1: SQL FUNDAMENTALS
+-- LESSON 1: INTRODUCTION TO SQL
+--
+-- Database System: MySQL
+-- Learning Environment: VS Code + SQLTools + MySQL Server
+--
+-- ============================================================
+-- TOPIC 1: UNDERSTANDING DATA
+-- ============================================================
+
+-- WHAT IS DATA?
+--
+-- Data refers to raw facts, figures, observations, or details
+-- that can be collected and stored.
+--
+-- Examples:
+-- 1. Student name: Rahul
+-- 2. Age: 19
+-- 3. Roll number: 101
+-- 4. Marks: 85
+-- 5. City: Bhubaneswar
+--
+-- Hinglish:
+-- Data ka matlab hai raw facts ya information ke individual
+-- pieces, jaise kisi student ka naam, age, marks, etc.
+--
+--
+-- WHAT IS INFORMATION?
+--
+-- Information is data that has been processed, organized,
+-- or interpreted to make it meaningful.
+--
+-- Example:
+-- Rahul is 19 years old and scored 85 marks in his examination.
+--
+-- This gives us meaningful information about Rahul.
+--
+-- Hinglish:
+-- Jab raw data ko organize karke meaningful banaya jata hai,
+-- toh use Information kehte hain.
+--
+-- REMEMBER:
+-- Data        = Raw facts
+-- Information = Meaningful and organized data
+--
+-- ============================================================
+-- TOPIC 2: UNDERSTANDING DATABASES
+-- ============================================================
+
+-- WHAT IS A DATABASE?
+--
+-- A database is an organized collection of data that can be
+-- stored, accessed, managed, and updated efficiently.
+--
+-- REAL-WORLD EXAMPLE:
+--
+-- Imagine a college has 5,000 students.
+--
+-- The college needs to store:
+-- 1. Student names
+-- 2. Roll numbers
+-- 3. Courses
+-- 4. Examination marks
+-- 5. Attendance records
+-- 6. Contact details
+--
+-- Storing and managing all this information in a database
+-- makes it easier to search, update, and maintain records.
+--
+-- Hinglish:
+-- Database ek organized collection hota hai jisme data ko
+-- systematically store kiya jata hai, taaki hum use easily
+-- access, search, update aur manage kar sakein.
+--
+--
+-- WHY DO WE NEED DATABASES?
+--
+-- 1. To store large amounts of data.
+-- 2. To search data quickly.
+-- 3. To update information easily.
+-- 4. To reduce unnecessary data duplication.
+-- 5. To manage data securely.
+-- 6. To allow controlled access to multiple users.
+--
+-- EXAMPLES OF DATABASE USAGE:
+--
+-- Banking:
+-- Stores customer accounts and transaction records.
+--
+-- Hospitals:
+-- Stores patient details, appointments, and medical records.
+--
+-- Colleges:
+-- Stores student details, courses, and examination results.
+--
+-- E-commerce:
+-- Stores products, customers, orders, and payments.
+--
+-- ============================================================
+-- TOPIC 3: DBMS (DATABASE MANAGEMENT SYSTEM)
+-- ============================================================
+
+-- WHAT IS DBMS?
+--
+-- DBMS stands for Database Management System.
+--
+-- It is software that allows users to create, store, retrieve,
+-- update, and manage data in databases.
+--
+-- A DBMS acts as an interface between users/applications
+-- and the stored data.
+--
+-- EXAMPLES:
+-- 1. MySQL
+-- 2. PostgreSQL
+-- 3. Oracle Database
+-- 4. Microsoft SQL Server
+-- 5. SQLite
+--
+-- Hinglish:
+-- DBMS ek software hota hai jo database ko create, manage,
+-- access aur update karne mein help karta hai.
+--
+-- ============================================================
+-- TOPIC 4: RDBMS (RELATIONAL DATABASE MANAGEMENT SYSTEM)
+-- ============================================================
+
+-- WHAT IS RDBMS?
+--
+-- RDBMS stands for Relational Database Management System.
+--
+-- It is a type of DBMS that organizes data primarily into
+-- tables consisting of rows and columns.
+--
+-- Tables can be connected through relationships using keys.
+--
+-- EXAMPLE:
+--
+-- STUDENTS TABLE
+--
+-- +------------+--------+-----+
+-- | student_id | name   | age |
+-- +------------+--------+-----+
+-- | 101        | Rahul  | 19  |
+-- | 102        | Priya  | 20  |
+-- | 103        | Aman   | 18  |
+-- +------------+--------+-----+
+--
+-- MARKS TABLE
+--
+-- +---------+------------+-------+
+-- | marks_id| student_id | marks |
+-- +---------+------------+-------+
+-- | 1       | 101        | 85    |
+-- | 2       | 102        | 92    |
+-- | 3       | 103        | 78    |
+-- +---------+------------+-------+
+--
+-- Here, student_id can be used to establish a relationship
+-- between the STUDENTS and MARKS tables.
+--
+-- EXAMPLES OF RDBMS:
+-- 1. MySQL
+-- 2. PostgreSQL
+-- 3. Oracle Database
+-- 4. Microsoft SQL Server
+--
+-- IMPORTANT:
+-- MySQL is an RDBMS.
+-- SQLite is also a relational database system.
+--
+-- ============================================================
+-- TOPIC 5: UNDERSTANDING SQL
+-- ============================================================
+
+-- WHAT IS SQL?
+--
+-- SQL stands for Structured Query Language.
+--
+-- SQL is a language used to communicate with relational
+-- database systems.
+--
+-- It allows us to:
+-- 1. Retrieve data.
+-- 2. Insert new data.
+-- 3. Update existing data.
+-- 4. Delete data.
+-- 5. Create database objects such as tables.
+-- 6. Manage database structures and permissions.
+--
+-- Hinglish:
+-- SQL ek language hai jiske through hum relational database
+-- ko instructions dete hain.
+--
+-- For example:
+-- We can ask a database to show all students who scored
+-- more than 80 marks.
+--
+--
+-- SQL VS MYSQL
+--
+-- SQL:
+-- A language used to communicate with relational databases.
+--
+-- MySQL:
+-- A relational database management system that understands
+-- and executes SQL statements.
+--
+-- Easy example:
+--
+-- SQL  = Language
+-- MySQL = Software that uses that language
+--
+-- ============================================================
+-- TOPIC 6: UNDERSTANDING TABLES
+-- ============================================================
+
+-- WHAT IS A TABLE?
+--
+-- A table is a structure inside a relational database
+-- that organizes data into rows and columns.
+--
+-- EXAMPLE: STUDENTS TABLE
+--
+-- +------------+--------+-----+-------+
+-- | student_id | name   | age | marks |
+-- +------------+--------+-----+-------+
+-- | 101        | Rahul  | 19  | 85    |
+-- | 102        | Priya  | 20  | 92    |
+-- | 103        | Aman   | 18  | 78    |
+-- +------------+--------+-----+-------+
+--
+--
+-- IMPORTANT TABLE TERMINOLOGY
+--
+-- 1. TABLE:
+--    A collection of related data arranged in rows and columns.
+--
+-- 2. ROW:
+--    A horizontal record in a table.
+--
+--    Example:
+--    101 | Rahul | 19 | 85
+--
+-- 3. COLUMN:
+--    A vertical category of information.
+--
+--    Examples:
+--    student_id, name, age, marks
+--
+-- 4. RECORD:
+--    A complete set of information about one entry.
+--    A record generally corresponds to one row.
+--
+-- 5. FIELD:
+--    An individual data value in a record.
+--
+--    Example:
+--    Rahul is a value in the name field.
+--
+-- Hinglish:
+-- Table = Data rakhne ki structure
+-- Row = Ek complete record
+-- Column = Data ki category
+-- Record = Ek entry ki complete information
+-- Field = Ek individual value
+--
+-- ============================================================
+-- TOPIC 7: INTRODUCTION TO MYSQL
+-- ============================================================
+
+-- WHAT IS MYSQL?
+--
+-- MySQL is an open-source relational database management
+-- system (RDBMS).
+--
+-- It uses SQL to create, manage, and retrieve data.
+--
+-- IMPORTANT COMPONENTS:
+--
+-- 1. MySQL SERVER:
+--    The database engine that stores and manages data and
+--    processes SQL queries.
+--
+-- 2. MySQL WORKBENCH:
+--    A graphical application used to manage MySQL databases
+--    and execute SQL queries.
+--
+-- 3. VS CODE:
+--    Our code editor where we write and organize SQL files.
+--
+-- 4. SQLTOOLS:
+--    A VS Code extension that connects our editor to MySQL
+--    and allows us to execute SQL queries.
+--
+-- ============================================================
+-- TOPIC 8: OUR FIRST SQL QUERY
+-- ============================================================
+
+-- A QUERY is an instruction sent to a database.
+--
+-- Let's execute our first SQL statement.
+--
+-- QUERY 1:
+
+SELECT 'Hello, SQL World!' AS message;
+
+-- EXPLANATION:
+--
+-- SELECT:
+-- Retrieves or returns a value or data from the database.
+--
+-- 'Hello, SQL World!':
+-- A text value enclosed in single quotation marks.
+--
+-- AS:
+-- Gives a temporary name (alias) to the output column.
+--
+-- message:
+-- The name displayed for the output column.
+--
+-- EXPECTED OUTPUT:
+--
+-- +-------------------+
+-- | message           |
+-- +-------------------+
+-- | Hello, SQL World! |
+-- +-------------------+
+--
+-- ============================================================
+-- TOPIC 9: BASIC MATHEMATICAL OPERATIONS USING SQL
+-- ============================================================
+
+-- SQL can also perform mathematical calculations.
+--
+-- QUERY 2: ADDITION
+
+SELECT 20 + 10 AS addition;
+
+-- Expected result: 30
+--
+-- QUERY 3: SUBTRACTION
+
+SELECT 20 - 10 AS subtraction;
+
+-- Expected result: 10
+--
+-- QUERY 4: MULTIPLICATION
+
+SELECT 20 * 10 AS multiplication;
+
+-- Expected result: 200
+--
+-- QUERY 5: DIVISION
+
+SELECT 20 / 10 AS division;
+
+-- Expected result: 2
+--
+-- QUERY 6: MODULUS (REMAINDER)
+
+SELECT 20 % 3 AS remainder;
+
+-- Expected result: 2
+--
+-- EXPLANATION:
+--
+-- +  Addition
+-- -  Subtraction
+-- *  Multiplication
+-- /  Division
+-- %  Remainder (modulus)
+--
+-- Hinglish:
+-- SQL sirf database se data retrieve nahi karta.
+-- Hum SQL ke through mathematical calculations bhi kar sakte hain.
+--
+-- ============================================================
+-- TOPIC 10: COMBINING MULTIPLE CALCULATIONS
+-- ============================================================
+
+-- We can perform multiple calculations in one SELECT query.
+
+SELECT
+    150 + 250 AS addition,
+    500 - 175 AS subtraction,
+    12 * 12 AS multiplication;
+
+-- Expected output:
+--
+-- +----------+-------------+----------------+
+-- | addition | subtraction | multiplication |
+-- +----------+-------------+----------------+
+-- | 400      | 325         | 144            |
+-- +----------+-------------+----------------+
+--
+-- Notice:
+-- Each calculation is separated by a comma.
+--
+-- ============================================================
+-- TOPIC 11: IMPORTANT SQL TERMINOLOGY
+-- ============================================================
+
+-- QUERY:
+-- An instruction sent to a database.
+--
+-- SQL STATEMENT:
+-- A complete SQL instruction.
+--
+-- CLAUSE:
+-- A component of an SQL statement.
+-- Example: SELECT and FROM.
+--
+-- KEYWORD:
+-- A reserved word that has a special meaning in SQL.
+-- Example: SELECT, FROM, WHERE, CREATE.
+--
+-- ALIAS:
+-- A temporary name given to a column or table.
+-- Example: SELECT 10 + 20 AS result;
+--
+-- ============================================================
+-- TOPIC 12: IMPORTANT POINTS TO REMEMBER
+-- ============================================================
+
+-- 1. SQL stands for Structured Query Language.
+--
+-- 2. MySQL is a relational database management system.
+--
+-- 3. A database stores organized collections of data.
+--
+-- 4. An RDBMS organizes data primarily into tables.
+--
+-- 5. A table consists of rows and columns.
+--
+-- 6. A row generally represents one record.
+--
+-- 7. A column represents a category of information.
+--
+-- 8. SELECT is used to retrieve or return data.
+--
+-- 9. AS is used to assign an alias.
+--
+-- 10. A semicolon (;) marks the end of an SQL statement
+--     in the SQL scripts we are writing.
+--
+-- ============================================================
+--                 END OF LESSON 1
+-- ============================================================
+--
+-- NEXT LESSON:
+-- LESSON 2: SQL DATA TYPES AND TABLES
+--
+-- Topics:
+-- 1. What are data types?
+-- 2. INT, BIGINT and DECIMAL.
+-- 3. VARCHAR and CHAR.
+-- 4. DATE and DATETIME.
+-- 5. CREATE DATABASE.
+-- 6. CREATE TABLE.
+--
+-- ============================================================
+```
